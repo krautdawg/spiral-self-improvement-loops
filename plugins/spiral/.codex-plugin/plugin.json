@@ -1,6 +1,6 @@
 {
   "name": "spiral",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Find the self-improvement loops worth building in any repo: ranked, tested, human-approved. Says so when none is worth it.",
   "author": {
     "name": "KI Katapult",

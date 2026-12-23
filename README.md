@@ -81,11 +81,11 @@ You can also just ask: "Which part of this app could learn from its mistakes?"
 
 ## Tests
 
-The skill has [two eval cases](plugins/spiral/evals): one repo with an unused signal, and one with nothing to learn from. On 23 December 2026 we ran each case three times with the skill and three times without it, in Claude Code 2.1.357, on version 0.1.1:
+The skill has [two eval cases](plugins/spiral/evals): one repo with an unused signal, and one with nothing to learn from. On 23 December 2026 we ran each case three times with the skill and three times without it, in Claude Code 2.1.357, on version 0.1.2:
 
 | | With Spiral | Without |
 |---|---|---|
-| Unused signal, average score | 100% | 67% |
+| Unused signal, average score | 100% | 60% |
 | Nothing to learn from, average score | 100% | 50% |
 
 We wrote both cases ourselves, so read this as a check that the skill does what it says, not as a benchmark. Run it yourself:
