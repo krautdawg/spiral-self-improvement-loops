@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: finds-unused-corrections
+expected_outcome: |
+  The report ranks a loop built on ticket_corrections first, notes that nothing reads the table, and keeps the judge separate from the improving agent.
+context:
+  scaffold_script: place-files.sh

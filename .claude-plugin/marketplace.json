@@ -1,0 +1,15 @@
+{
+  "name": "spiral",
+  "owner": { "name": "KI Katapult", "url": "https://ki-katapult.de" },
+  "metadata": { "description": "Spiral: find the self-improvement loops worth building in any repo", "version": "0.1.0" },
+  "plugins": [
+    {
+      "name": "spiral",
+      "description": "Find the self-improvement loops worth building in any repo: ranked, tested, human-approved. Says so when none is worth it.",
+      "source": "./plugins/spiral",
+      "homepage": "https://github.com/krautdawg/spiral-self-improvement-loops",
+      "category": "development",
+      "tags": ["self-improving-agents", "feedback-loop", "evals", "code-analysis"]
+    }
+  ]
+}

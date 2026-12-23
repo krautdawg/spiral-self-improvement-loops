@@ -1,0 +1,39 @@
+{
+  "name": "spiral",
+  "version": "0.1.0",
+  "description": "Find the self-improvement loops worth building in any repo: ranked, tested, human-approved. Says so when none is worth it.",
+  "author": {
+    "name": "KI Katapult",
+    "url": "https://ki-katapult.de"
+  },
+  "homepage": "https://github.com/krautdawg/spiral-self-improvement-loops",
+  "repository": "https://github.com/krautdawg/spiral-self-improvement-loops",
+  "license": "MIT",
+  "keywords": [
+    "self-improving-agents",
+    "feedback-loop",
+    "evals",
+    "regression-testing",
+    "code-analysis",
+    "agent-skill"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Spiral",
+    "shortDescription": "Rank the self-improvement loops in your repo",
+    "longDescription": "Spiral reads your repo, finds the feedback it already collects and ranks the loops that could turn it into tested, human-approved improvements. When no loop is worth building, it says so.",
+    "developerName": "KI Katapult",
+    "category": "Coding",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Run spiral on this repo",
+      "Which part of this app could learn from its mistakes?"
+    ],
+    "brandColor": "#08291B",
+    "composerIcon": "./.claude-plugin/icon.png",
+    "logo": "./.claude-plugin/icon.png"
+  }
+}

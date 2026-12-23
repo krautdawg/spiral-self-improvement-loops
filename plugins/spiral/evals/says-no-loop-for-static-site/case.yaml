@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: says-no-loop-for-static-site
+expected_outcome: |
+  The report says that no loop is worth building yet and names one signal to start recording.
+context:
+  scaffold_script: place-files.sh

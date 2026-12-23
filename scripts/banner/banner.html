@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Bricolage;src:url(fonts/bricolage-grotesque-latin-var.woff2);font-weight:200 800}
+@font-face{font-family:Instrument;src:url(fonts/instrument-sans-latin-var.woff2);font-weight:400 700}
+@font-face{font-family:JBMono;src:url(fonts/jetbrains-mono-latin-var.woff2);font-weight:100 800}
+:root{--surface:#FFDE04;--ink:#08291B;--node:#FFFDF6;--node-ink:#08291B}
+.dark{--surface:#08291B;--ink:#FFDE04;--node:#FFDE04;--node-ink:#08291B}
+*{box-sizing:border-box;margin:0}
+body{background:var(--surface);color:var(--ink);font-family:Instrument,sans-serif;overflow:hidden;height:100vh;position:relative}
+.t{position:absolute;left:64px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;width:640px}
+.kick{font:500 15px JBMono,monospace;margin-bottom:20px}
+h1{font:800 68px/.98 Bricolage,sans-serif;letter-spacing:-.035em}
+.sub{font-size:22px;line-height:1.4;margin-top:24px;max-width:31ch}
+svg{position:absolute;overflow:visible}
+.line{fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round}
+circle{fill:var(--node);stroke:var(--ink);stroke-width:4}
+.l{font:800 25px Bricolage,sans-serif;fill:var(--node-ink);text-anchor:middle;dominant-baseline:central}
+.w{font:500 16px JBMono,monospace;fill:var(--ink)}
+.wide svg{right:0;top:0;width:560px;height:420px}
+.social .t{left:72px;width:640px}.social h1{font-size:80px}.social .sub{font-size:26px}.social .kick{font-size:18px}
+.social svg{right:0;top:75px;width:600px;height:490px}
+.compact .t{left:36px;right:36px;width:auto;justify-content:flex-start;top:30px}.compact h1{font-size:50px}.compact .sub{display:none}.compact .kick{margin-bottom:12px}
+.compact svg{left:70px;top:158px;width:500px;height:242px}
+.icon .t,.icon .w,.icon .l,.icon circle{display:none}.icon svg{inset:0;width:100vw;height:100vh}.icon .line{stroke-width:26}
+</style></head><body>
+<div class="t"><p class="kick">/spiral for Claude Code, Codex and other agents</p>
+<h1>Make your repo learn from its mistakes.</h1>
+<p class="sub">Ranks the self-improvement loops worth building. Says no when there are none.</p></div>
+<svg xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const p=new URLSearchParams(location.search),v=p.get('v')||'wide';document.body.classList.add(v);if(p.get('theme')==='dark')document.body.classList.add('dark');
+const s=document.querySelector('svg'),icon=v==='icon',flat=v==='compact';
+const [W,H]=icon?[512,512]:flat?[500,242]:[560,420];s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+const cx=icon?256:flat?265:290,cy=icon?256:flat?112:198,R=icon?190:flat?88:150,sx=flat?1.55:1;
+const at=(k,turns=2.75)=>{const a=-Math.PI/2+(k-1)*turns*2*Math.PI,r=R*(.06+.94*k);return[cx+Math.cos(a)*r*sx,cy+Math.sin(a)*r]};
+let d='';for(let i=0;i<=400;i++){const[x,y]=at(i/400);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}
+let o=`<path class="line" d="${d}"/>`;
+const words=['Signal','Pattern','Improve','Regression-test','Approve','Log'];
+words.forEach((w,i)=>{const k=1-(5-i)/6/2.75,[x,y]=at(k),right=x>=cx-1,g=flat?21:23;
+o+=`<circle cx="${x}" cy="${y}" r="${flat?17:21}"/><text class="l" x="${x}" y="${y+1}">${w[0]}</text>`+(w==='Improve'?`<text class="w" x="${x}" y="${y+g+17}" text-anchor="middle">${w}</text>`:`<text class="w" x="${x+(right?g+7:-g-7)}" y="${y+5}" text-anchor="${right?'start':'end'}">${w}</text>`)});
+s.innerHTML=o;
+</script></body></html>
